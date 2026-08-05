@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Topics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .custom-block {
+            border-radius: 30px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .custom-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .custom-block-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 30px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .bg-employment { background-color: #3498db; }
+        .bg-alert { background-color: #e74c3c; }
+
+        .nav-tabs {
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 30px;
+        }
+
+        .nav-link {
+            color: #666;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .nav-link:hover {
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            background-color: #f9f9f9;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="number"],
+        .form-container select,
+        .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+
+        .form-container input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        /* Larger Job Card Styling */
+        .job-card {
+            width: 100%;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            padding: 30px;
+            border: 2px solid #007bff;
+            background-color: #f0f8ff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+        }
+
+        .job-card .job-title {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .job-card .job-details {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        .job-card .badge {
+            margin-right: 10px;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        .job-card .badge.bg-employment {
+            background-color: #007bff;
+        }
+
+        .job-card .badge.bg-alert {
+            background-color: #e74c3c;
+        }
+
+        .job-card .apply-btn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .job-card .apply-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2em;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .job-card .apply-btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+        }
+
+        .job-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+
+        .success-message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        /* Application Page Styling */
+        #application-page {
+            display: none;
+            padding: 60px 0;
+        }
+
+        #application-page .form-container {
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <section class="explore-section section-padding" id="section_2">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="mb-4">Browse Topics</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="employment-tab" data-bs-toggle="tab" data-bs-target="#employment-tab-pane" type="button" role="tab" aria-controls="employment-tab-pane" aria-selected="true">Employment</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="job-upload-tab" data-bs-toggle="tab" data-bs-target="#job-upload-tab-pane" type="button" role="tab" aria-controls="job-upload-tab-pane" aria-selected="false">Job Upload</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="tab-content" id="myTabContent">
+                        <!-- Employment Tab -->
+                        <div class="tab-pane fade show active" id="employment-tab-pane" role="tabpanel" aria-labelledby="employment-tab" tabindex="0">
+                            <div id="employment-list"></div> <!-- Dynamic Job List -->
+                        </div>
+
+                        <!-- Job Upload Tab -->
+                        <div class="tab-pane fade" id="job-upload-tab-pane" role="tabpanel" aria-labelledby="job-upload-tab" tabindex="0">
+                            <div class="form-container">
+                                <h2>Job Upload Form</h2>
+                                <form id="jobUploadForm">
+                                    <label for="companyName">Company Name:</label>
+                                    <input type="text" id="companyName" name="companyName" required>
+
+                                    <label for="jobTitle">Job Title:</label>
+                                    <input type="text" id="jobTitle" name="jobTitle" required>
+
+                                    <label for="jobType">Type of Job:</label>
+                                    <select id="jobType" name="jobType" required>
+                                        <option value="full-time">Full Time</option>
+                                        <option value="part-time">Part Time</option>
+                                    </select>
+
+                                    <label for="jobCategory">Job Category:</label>
+                                    <select id="jobCategory" name="jobCategory" required>
+                                        <option value="normal-notification">Normal Notification</option>
+                                        <option value="emergency-alert">Emergency Alert</option>
+                                    </select>
+
+                                    <label for="workingHours">Working Hours:</label>
+                                    <input type="text" id="workingHours" name="workingHours" required>
+
+                                    <label for="salary">Salary:</label>
+                                    <input type="text" id="salary" name="salary" required>
+
+                                    <label for="address">Address:</label>
+                                    <textarea id="address" name="address" rows="4" required></textarea>
+
+                                    <input type="submit" value="Submit Job">
+                                </form>
+                            </div>
+
+                            <!-- Success Message -->
+                            <div class="success-message" id="successMessage">
+                                Job uploaded successfully!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Page -->
+    <section id="application-page" class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-container">
+                        <h2>Application Form</h2>
+                        <form id="applicationForm">
+                            <label for="fullName">Full Name:</label>
+                            <input type="text" id="fullName" name="fullName" required>
+
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone" required>
+
+
+                            <label for="coverLetter">Message:</label>
+                            <textarea id="coverLetter" name="coverLetter" rows="4" required></textarea>
+
+                            <input type="submit" value="Submit Application">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Handle Job Upload Form Submission
+        document.getElementById('jobUploadForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const companyName = document.getElementById('companyName').value;
+            const jobTitle = document.getElementById('jobTitle').value;
+            const jobType = document.getElementById('jobType').value;
+            const jobCategory = document.getElementById('jobCategory').value;
+            const workingHours = document.getElementById('workingHours').value;
+            const salary = document.getElementById('salary').value;
+            const address = document.getElementById('address').value;
+
+            const employmentList = document.getElementById('employment-list');
+            const jobCard = document.createElement('div');
+            jobCard.classList.add('job-card');
+
+            jobCard.innerHTML = `
+                <div class="job-title">${jobTitle} at ${companyName}</div>
+                <div class="job-details">
+                    <span class="badge bg-employment">${jobType}</span>
+                    <span class="badge bg-alert">${jobCategory}</span>
+                    <div><strong>Working Hours:</strong> ${workingHours}</div>
+                    <div><strong>Salary:</strong> ${salary}</div>
+                    <div><strong>Address:</strong> ${address}</div>
+                </div>
+                <div class="apply-btn-container">
+                    <a href="#" class="apply-btn" data-job-title="${jobTitle}">Apply Now</a>
+                </div>
+            `;
+
+            employmentList.appendChild(jobCard);
+
+            // Display success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+
+            // Hide success message after 3 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+
+            // Reset the form
+            document.getElementById('jobUploadForm').reset();
+        });
+
+        // Handle Apply Button Click
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('apply-btn')) {
+                event.preventDefault();
+                const jobTitle = event.target.getAttribute('data-job-title');
+
+                // Hide the main section and show the application page
+                document.getElementById('section_2').style.display = 'none';
+                document.getElementById('application-page').style.display = 'block';
+
+                // Update the application form title
+                document.querySelector('#application-page h2').textContent = `Apply for ${jobTitle}`;
+            }
+        });
+
+        // Handle Application Form Submission
+        document.getElementById('applicationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            // Display a success message (you can customize this further)
+            alert('Application submitted successfully!');
+
+            // Reset the form
+            document.getElementById('applicationForm').reset();
+
+            // Go back to the employment page
+            document.getElementById('section_2').style.display = 'block';
+            document.getElementById('application-page').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

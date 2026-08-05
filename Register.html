@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobsy Register</title>
+<link rel="stylesheet" href="regstyle.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<img src="logo.jpg.jpeg" class="logo" alt="Jobsy Logo">
+
+<div class="container">
+
+<h2>Create Account</h2>
+
+<form id="RegisterForm">
+
+<div class="input-group">
+<label>Register As</label>
+
+<div class="role-selection">
+
+<label class="role-card">
+<input type="radio" name="role" value="user" checked onclick="showUser()">
+<span>👤 Job Seeker</span>
+</label>
+
+<label class="role-card">
+<input type="radio" name="role" value="employer" onclick="showEmployer()">
+<span>🏢 Employer</span>
+</label>
+
+</div>
+
+</div>
+
+<!-- =================== Job Seeker =================== -->
+
+<div id="userFields">
+
+<input type="text"
+id="newUsername"
+placeholder="Enter Username"
+required>
+
+<input type="number"
+id="mobileNumber"
+placeholder="Enter Mobile Number"
+required>
+
+<input type="email"
+id="email"
+placeholder="Enter Email"
+required>
+
+<input type="date"
+id="dob"
+required>
+
+<div class="input-group">
+
+<label for="marital_status">
+Marital Status
+</label>
+
+<select id="marital_status">
+
+<option value="single">Unmarried</option>
+
+<option value="married">Married</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- =================== Employer =================== -->
+
+<div id="employerFields" style="display:none;">
+
+<input type="text" id="companyName" placeholder="Company Name">
+
+<input type="text" id="hrName" placeholder="HR Name">
+
+<input type="number" id="companyMobile" placeholder="Company Mobile Number">
+
+<input type="email" id="officialEmail" placeholder="Official Email">
+
+<input type="text" id="companyAddress" placeholder="Company Address">
+
+</div>
+
+<div class="password-container">
+    <input
+        type="password"
+        id="newPassword"
+        placeholder="Enter Password"
+        required>
+
+    <span class="toggle-password" onclick="togglePassword('newPassword', this)">
+        <i class="fa-solid fa-eye"></i>
+    </span>
+</div>
+
+<div class="password-container">
+    <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Confirm Password"
+        required>
+
+    <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">
+        <i class="fa-solid fa-eye"></i>
+    </span>
+</div>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+<p>
+
+Already have an account?
+
+<a href="Login.html">Login</a>
+
+</p>
+
+</div>
+
+<script>
+
+function showUser() {
+
+    document.getElementById("userFields").style.display = "block";
+    document.getElementById("employerFields").style.display = "none";
+
+    // Job Seeker fields
+    document.getElementById("newUsername").required = true;
+    document.getElementById("mobileNumber").required = true;
+    document.getElementById("email").required = true;
+    document.getElementById("dob").required = true;
+
+    // Employer fields
+    document.getElementById("companyName").required = false;
+    document.getElementById("hrName").required = false;
+    document.getElementById("companyMobile").required = false;
+    document.getElementById("officialEmail").required = false;
+    document.getElementById("companyAddress").required = false;
+}
+
+function showEmployer() {
+
+    document.getElementById("userFields").style.display = "none";
+    document.getElementById("employerFields").style.display = "block";
+
+    // Job Seeker fields
+    document.getElementById("newUsername").required = false;
+    document.getElementById("mobileNumber").required = false;
+    document.getElementById("email").required = false;
+    document.getElementById("dob").required = false;
+
+    // Employer fields
+    document.getElementById("companyName").required = true;
+    document.getElementById("hrName").required = true;
+    document.getElementById("companyMobile").required = true;
+    document.getElementById("officialEmail").required = true;
+    document.getElementById("companyAddress").required = true;
+}
+
+document.getElementById("RegisterForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const password = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+        alert("Passwords do not match!");
+        return;
+    }
+
+    const selectedRole = document.querySelector('input[name="role"]:checked').value;
+
+    const role = selectedRole === "user" ? "jobseeker" : "employer";
+
+    let fullname = "";
+    let email = "";
+
+    if(role === "jobseeker"){
+
+        fullname = document.getElementById("newUsername").value.trim();
+        email = document.getElementById("email").value.trim();
+
+    }else{
+
+        fullname = document.getElementById("hrName").value.trim();
+        email = document.getElementById("officialEmail").value.trim();
+
+    }
+
+    console.log({
+        fullname,
+        email,
+        password,
+        role,
+        companyName: document.getElementById("companyName").value,
+        companyMobile: document.getElementById("companyMobile").value,
+        companyAddress: document.getElementById("companyAddress").value
+    });
+
+    try{
+
+        const response = await fetch("http://localhost:5000/api/auth/register",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body: JSON.stringify({
+
+                fullname,
+                email,
+                password,
+                role,
+
+                companyName: document.getElementById("companyName").value,
+                companyMobile: document.getElementById("companyMobile").value,
+                companyAddress: document.getElementById("companyAddress").value
+
+            })
+
+        });
+
+        const data = await response.json();
+
+        if(data.success){
+
+            alert("Registration Successful!");
+
+            window.location.href = "Login.html";
+
+        }else{
+
+            alert(data.message);
+
+        }
+
+    }catch(err){
+
+        console.error(err);
+
+        alert("Server Error");
+
+    }
+
+});
+function togglePassword(inputId, element) {
+
+    const input = document.getElementById(inputId);
+    const icon = element.querySelector("i");
+
+    if (input.type === "password") {
+
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+// Show Job Seeker form by default
+showUser();
+
+</script>
+
+</body>
+</html>

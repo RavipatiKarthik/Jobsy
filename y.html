@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Jobsy</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* General reset and basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f8fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header navigation styles */
+        header {
+            background-color: #007bff;
+            padding: 15px 0;
+            text-align: center;
+            border-radius: 20px 20px 0 0; /* Added border radius for the top of the header */
+            overflow: hidden; /* Ensures content stays within the rounded corners */
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            margin: 0 20px;
+            padding: 10px 15px;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+        }
+
+        header nav a:hover {
+            background-color: #0056b3;
+        }
+
+        /* Main content styles */
+        main {
+            padding: 50px 0;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 32px;  /* Increased border radius for a softer corner */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .contact-form {
+            flex: 1;
+            border-radius: 30px;  /* Added more border radius to the form */
+            overflow: hidden; /* To make sure that the rounded corners are applied */
+        }
+
+        .contact-info {
+            flex: 1;
+            text-align: left;
+            border-radius: 30px; /* Added more border radius to the info box */
+            overflow: hidden; /* To make sure that the rounded corners are applied */
+        }
+
+        .contact-container h1 {
+            font-size: 2rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .contact-container h2 {
+            font-size: 1.5rem;
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        .contact-container p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 1rem;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #007bff;
+            border-radius: 30px; /* Slightly rounded input fields */
+            background-color: #f1faff;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #0056b3;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.2rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 30px; /* Added border radius for buttons */
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .response-message {
+            font-size: 1.1rem;
+            color: #28a745;
+            margin-top: 20px;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #f1faff;
+            border: 2px dashed #007bff;
+            border-radius: 30px; /* Added border radius for image placeholder */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #007bff;
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 30px; /* Added rounded corners for the footer */
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            header nav a {
+                font-size: 0.9rem;
+                margin: 0 10px;
+            }
+
+            button {
+                font-size: 1rem;
+            }
+
+            .image-placeholder {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.jpg" alt="Jobsy Logo" class="logo">
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="contact-container">
+            <div class="contact-form">
+                <h1>Contact Us</h1>
+                <p>Have any questions? Fill out the form below, and we'll get back to you as soon as possible.</p>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Your email address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Your message"></textarea>
+                    </div>
+
+                    <button type="submit">Submit</button>
+                </form>
+
+                <p id="responseMessage" class="response-message"></p>
+            </div>
+
+            <div class="contact-info">
+                <h2>Our Contact Details</h2>
+                <p><strong>Address:</strong> 123 Jobsy Lane, Career City, CC 12345</p>
+                <p><strong>Phone:</strong> (555) 123-4567</p>
+                <p><strong>Email:</strong> support@jobsy.com</p>
+                <p><strong>Business Hours:</strong><br>
+                    Monday - Friday: 9:00 AM - 5:00 PM<br>
+                    Saturday: 10:00 AM - 2:00 PM<br>
+                    Sunday: Closed
+                </p>
+                <div class="image-placeholder">
+                    <img src="https://www.example.com/your-image.jpg" alt="Contact Us Image" style="width: 100%; height: auto; border-radius: 5px;">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Jobsy. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

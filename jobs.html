@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Topics & Job Portal</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('https://t3.ftcdn.net/jpg/02/10/87/80/360_F_210878007_vIRqeFVZAeODdJ4dAbw4J8O6kLKzxUfi.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        /* Nav Tabs Styling */
+        .nav-tabs {
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: #666;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #333;
+            background-color: rgba(248, 249, 250, 0.9);
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+
+        /* Topic / Custom Block Cards */
+        .custom-block {
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .custom-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .custom-block-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        /* Dynamic Job & Application Cards */
+        .job-card {
+            width: 100%;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid #007bff;
+            background-color: rgba(240, 248, 255, 0.95);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .job-card:hover {
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+
+        .job-card .job-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .job-card .job-details {
+            font-size: 1.05em;
+            color: #333;
+        }
+
+        .badge {
+            padding: 8px 14px;
+            font-size: 0.9em;
+            border-radius: 15px;
+        }
+
+        .bg-employment { background-color: #007bff; }
+        .bg-alert { background-color: #e74c3c; }
+
+        .apply-btn-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .apply-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .apply-btn:hover {
+            background-color: #0056b3;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid rgba(0, 123, 255, 0.2);
+            border-radius: 25px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-container label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="email"],
+        .form-container input[type="tel"],
+        .form-container select,
+        .form-container textarea {
+            width: 100%;
+            padding: 10px 18px;
+            margin-bottom: 16px;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            font-size: 15px;
+            background-color: #fff;
+        }
+
+        .form-container input[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+
+        #application-page {
+            display: none;
+            padding: 60px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Section -->
+    <section class="explore-section section-padding" id="section_2">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="mb-4 text-dark font-weight-bold">Browse Topics</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="employment-tab" data-bs-toggle="tab" data-bs-target="#employment-tab-pane" type="button" role="tab" aria-controls="employment-tab-pane" aria-selected="true">Employment</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications-tab-pane" type="button" role="tab" aria-controls="applications-tab-pane" aria-selected="false">Applied Jobs</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="tab-content" id="myTabContent">
+                        
+                        <!-- 1. Employment Tab -->
+                        <div class="tab-pane fade show active" id="employment-tab-pane" role="tabpanel" aria-labelledby="employment-tab" tabindex="0">
+                            <!-- Static Categories / Topics -->
+                            <div class="row mb-4">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="custom-block">
+                                        <a href="#" class="text-decoration-none text-dark">
+                                            <div class="d-flex align-items-center">
+                                                <div>
+                                                    <h5 class="mb-1">D Mart</h5>
+                                                    <p class="mb-0 text-muted">Job List Based on Malls</p>
+                                                </div>
+                                                <span class="badge bg-employment ms-auto">14</span>
+                                            </div>
+                                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEsOz3p2IGYgpt2Hr27OQib9k0VQRuP0kfHvCRxtg0IA&s=10" class="custom-block-image" alt="D Mart"/>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="custom-block">
+                                        <a href="#" class="text-decoration-none text-dark">
+                                            <div class="d-flex align-items-center">
+                                                <div>
+                                                    <h5 class="mb-1">Super Market</h5>
+                                                    <p class="mb-0 text-muted">Job List Based on Super Market</p>
+                                                </div>
+                                                <span class="badge bg-employment ms-auto">75</span>
+                                            </div>
+                                            <img src="https://images.unsplash.com/photo-1670684684445-a4504dca0bbc?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8c3VwZXJtYXJrZXRzfGVufDB8fDB8fHww" class="custom-block-image" alt="Super Market"/>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="custom-block">
+                                        <a href="#" class="text-decoration-none text-dark">
+                                            <div class="d-flex align-items-center">
+                                                <div>
+                                                    <h5 class="mb-1">Software Engineer</h5>
+                                                    <p class="mb-0 text-muted">Based on role and skills</p>
+                                                </div>
+                                                <span class="badge bg-employment ms-auto">100</span>
+                                            </div>
+                                            <img src="https://media.geeksforgeeks.org/wp-content/uploads/20230427170658/10-Reasons-Why-You-Should-Become-A-Software-Engineer-(1).webp" class="custom-block-image" alt="Software Engineer"/>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+                            <h4 class="mb-3 text-center">Available Jobs</h4>
+                            
+                            <!-- Dynamic Job Listings Container -->
+                            <div id="employment-list">
+                                <div class="job-card">
+                                    <div class="job-title">Software Developer at TechCorp</div>
+                                    <div class="job-details">
+                                        <span class="badge bg-employment">Full Time</span>
+                                        <span class="badge bg-employment">Normal Notification</span>
+                                        <div class="mt-3"><strong>Working Hours:</strong> 9 AM - 5 PM</div>
+                                        <div><strong>Salary:</strong> $80,000 / year</div>
+                                        <div><strong>Address:</strong> 123 Tech Lane, Silicon Valley</div>
+                                    </div>
+                                    <div class="apply-btn-container">
+                                        <a href="#" class="apply-btn" data-job-title="Software Developer">Apply Now</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jobs posted by employers via Empjob.html (loaded from localStorage) -->
+                            <div id="uploadedJobsList"></div>
+                        </div>
+
+                        <!-- 2. Applications Tab -->
+                        <div class="tab-pane fade" id="applications-tab-pane" role="tabpanel" aria-labelledby="applications-tab" tabindex="0">
+                            <div class="container mt-2">
+                                <h3 class="mb-4 text-center">Submitted Applications</h3>
+                                <div id="applications-list">
+                                    <div class="alert alert-info text-center">No applications received yet.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form Page (Hidden by default) -->
+    <section id="application-page">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="form-container">
+                        <h2>Application Form</h2>
+                        <form id="applicationForm">
+                            <label for="fullName">Full Name:</label>
+                            <input type="text" id="fullName" name="fullName" required>
+
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone" required>
+
+                            <label for="message">Message:</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+
+                            <input type="submit" value="Submit Application">
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Script -->
+<script>
+document.addEventListener("click",function(e){
+if(e.target.classList.contains("apply-btn")){
+e.preventDefault();
+let job=e.target.dataset.jobTitle;
+section_2.style.display="none";
+document.getElementById("application-page").style.display="block";
+document.querySelector("#application-page h2").textContent="Apply for "+job;
+}
+});
+
+function loadApplications(){
+let list=document.getElementById("applications-list");
+let apps=JSON.parse(localStorage.getItem("applications"))||[];
+if(!apps.length){list.innerHTML='<div class="alert alert-info text-center">No applications submitted yet.</div>';return;}
+list.innerHTML="";
+apps.forEach(a=>list.innerHTML+=`
+<div class="job-card">
+<div class="job-title">${a.jobTitle}</div>
+<div class="job-details">
+<p><b>Name:</b> ${a.fullName}</p>
+<p><b>Email:</b> ${a.email}</p>
+<p><b>Phone:</b> ${a.phone}</p>
+<p><b>Message:</b> ${a.message}</p>
+</div>
+</div>`);
+}
+
+document.getElementById("applicationForm").addEventListener("submit",function(e){
+e.preventDefault();
+let apps=JSON.parse(localStorage.getItem("applications"))||[];
+apps.push({
+jobTitle:document.querySelector("#application-page h2").textContent,
+fullName:fullName.value,
+email:email.value,
+phone:phone.value,
+message:message.value
+});
+localStorage.setItem("applications",JSON.stringify(apps));
+alert("Application submitted successfully!");
+this.reset();
+section_2.style.display="block";
+document.getElementById("application-page").style.display="none";
+loadApplications();
+});
+
+async function loadUploadedJobs(){
+let box=document.getElementById("uploadedJobsList");
+box.innerHTML="";
+try{
+let res=await fetch("http://localhost:5000/api/jobs");
+let data=await res.json();
+if(!data.jobs.length){box.innerHTML="No jobs available";return;}
+data.jobs.forEach(job=>{
+box.innerHTML+=`
+<div class="job-card">
+<div class="job-title">${job.title} at ${job.company}</div>
+<div class="job-details">
+<span class="badge">${job.type}</span>
+<span class="badge">${job.category}</span>
+<p><b>Working Hours:</b> ${job.hours}</p>
+<p><b>Salary:</b> ${job.salary}</p>
+<p><b>Address:</b> ${job.address}</p>
+</div>
+<div class="apply-btn-container">
+<a href="#" class="apply-btn" data-job-title="${job.title} at ${job.company}">Apply Now</a>
+</div>
+</div>`;
+});
+}catch(e){console.log(e);}
+}
+
+window.onload=function(){loadUploadedJobs();loadApplications();}
+</script>
+</body>
+</html>

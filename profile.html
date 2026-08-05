@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Profile</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #007bff, #00d4ff);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            color: #000;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        .profile-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid #007bff;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .input-container {
+            width: 100%;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-label {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+            color: #333;
+        }
+
+        .input-field {
+            width: 100%;
+            font-size: 14px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            color: #000;
+            transition: border 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        .save-button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .save-button:hover {
+            background: #0056b3;
+            transform: scale(1.05);
+        }
+
+        /* Adjust table-like container (if any) */
+        .input-container {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 0 auto;
+            width: calc(100% - 40px); /* To add padding inside */
+        }
+
+        .container {
+            padding: 30px 40px; /* Adjust padding for more space inside the container */
+        }
+
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <label for="profile-input" class="profile-photo" id="profileLabel">Add Photo
+            <img id="profileImage" alt="Profile Photo">
+        </label>
+        <input type="file" id="profile-input" accept="image/*" style="display: none;" onchange="loadProfilePhoto(event)">
+        
+        <h1>Job Profile</h1>
+
+        <div class="input-container">
+            <div class="input-label">Full Name</div>
+            <input type="text" class="input-field" placeholder="Enter your full name">
+        </div>
+        <div class="input-container">
+            <div class="input-label">Phone</div>
+            <input type="text" class="input-field" placeholder="Enter your phone number">
+        </div>
+        <div class="input-container">
+            <div class="input-label">Location</div>
+            <input type="text" class="input-field" placeholder="Enter your location">
+        </div>
+        <div class="input-container">
+            <div class="input-label">Preferred Job Role</div>
+            <input type="text" class="input-field" placeholder="e.g. Delivery Boy, Cashier, Salesperson">
+        </div>
+        <div class="input-container">
+            <div class="input-label">Experience (Years)</div>
+            <input type="number" class="input-field" placeholder="Enter years of experience">
+        </div>
+        <div class="input-container">
+            <div class="input-label">Skills</div>
+            <input type="text" class="input-field" placeholder="e.g. Customer Service, Cash Handling, Driving">
+        </div>
+        <div class="input-container">
+            <div class="input-label">Expected Salary</div>
+            <input type="text" class="input-field" placeholder="Enter your expected salary">
+        </div>
+
+        <button class="save-button">Save</button>
+    </div>
+
+    <script>
+        function loadProfilePhoto(event) {
+            const profileImage = document.getElementById('profileImage');
+            const profileLabel = document.getElementById('profileLabel');
+            profileImage.src = URL.createObjectURL(event.target.files[0]);
+            profileImage.style.display = 'block';
+            profileLabel.textContent = '';
+        }
+    </script>
+</body>
+</html>

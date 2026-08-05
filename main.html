@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobsy - Instant Opportunities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center; /* Optional: centers the header content */
+            position: relative; /* Ensure the logo can be positioned absolutely */
+        }
+
+        /* Logo styling */
+        header .logo {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+    width: 80px; /* Increase size */
+    height: 80px; /* Maintain aspect ratio */
+    border-radius: 50%; /* Makes it circular */
+    object-fit: cover; /* Ensures the image fills the circle properly */
+    border: 3px solid white; /* Optional: Adds a white border */
+}
+
+
+        header a {
+            color: white; /* Ensure the links are white */
+            text-decoration: none; /* Remove underline */
+            font-size: 18px; /* Increase font size */
+            margin: 0 15px; /* Space between links */
+            font-weight: bold; /* Make the text bold */
+        }
+
+        header a:hover {
+            text-decoration: underline; /* Optionally add underline on hover */
+        }
+
+        .hero {
+            padding: 50px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            border-bottom: 5px solid #007bff;
+        }
+        .hero button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        section {
+            padding: 40px;
+            background-color: #fff;
+            margin: 20px auto;
+            width: 80%;
+            max-width: 900px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .problem-solution {
+    background-color: #f9f9f9;
+    border-left: 5px solid #007bff;
+    padding: 40px;
+}
+
+.problem-solution h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.problem-item {
+    margin-bottom: 10px;
+}
+
+.problem-item h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #007bff;
+}
+
+.problem-item p {
+    font-size: 1rem;
+    color: #555;
+}
+
+        .features {
+            background-color: #e9f5ff;
+            border-left: 5px solid #007bff;
+        }
+        .tech-stack {
+            background-color: #f9f9f9;
+            border-left: 5px solid #007bff;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        ul li {
+            background: #007bff;
+            color: white;
+            margin: 5px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body style="background-image: url('xyz.jpg'); background-size: cover; background-position: center;">
+    <header>
+        <img src="logo.jpg.jpeg" alt="Jobsy Logo" class="logo">
+
+
+        <h1>Jobsy</h1>
+        <p>Instant Opportunities for Job Seekers and Employers</p>
+        <a href="home.html">Home</a> 
+        <a href="login.html">Login</a> 
+        <a href="jobs.html">Browse jobs</a> 
+        <a href="aboutus.html">About</a> 
+        <a href="contact us.html">Contact</a> 
+        <a href="profile.html">Profile</a> 
+    </header>
+    <section class="hero">
+        <h2>Connecting Job Seekers with Companies Instantly</h2>
+        <p>Find work or hire talent in real-time with Jobsy’s smart matching system.</p>
+        <button onclick="window.location.href='Register.html';">Get Started</button>
+    </section>
+    <section>
+        <div class="slide"><img src="duke1.jpg.jpeg" alt="Slide 1"></div>
+                <div class="slide"><img src="duke5.jpg.jpeg" alt="Slide 2"></div>
+                <div class="slide"><img src="duke6.jpg.jpeg" alt="Slide 3"></div>
+                <div class="slide"><img src="duke7.jpg.jpeg" alt="Slide 4"></div>
+    </section>
+    <section class="problem-solution">
+        <h2>Problem & Solution</h2>
+     
+        <div class="problem-item">
+            <h3>Seeking Income</h3>
+            <p>People need quick income sources.</p>
+        </div>
+        <div class="problem-item">
+            <h3>Finding Talent</h3>
+            <p>Companies struggle to find short-term workers.</p>
+        </div>
+    
+        <div class="problem-item">
+            <h3>Solution</h3>
+            <p>Jobsy connects job seekers with employers instantly.</p>
+        </div>
+    </section>
+    
+    <section class="features">
+        <h2>Key Features</h2>
+        <ul>
+            <li>Real-time job matching</li>
+            <li>Secure payment processing</li>
+            <li>Instant availability tracking</li>
+            <li>Live chat for communication</li>
+        </ul>
+    </section>
+    
+    <footer>
+        <p>Developed by the Data Dreamers Team</p>
+    </footer>
+</body>
+</html>
